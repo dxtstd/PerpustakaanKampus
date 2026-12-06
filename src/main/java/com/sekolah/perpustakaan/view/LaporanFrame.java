@@ -48,7 +48,6 @@ public class LaporanFrame extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(1100, 620);
         setLocationRelativeTo(null);
-        UiUtil.applyWindowStyle(this);
         UiUtil.prepareTable(loanTable);
         UiUtil.prepareTable(fineTable);
         UiUtil.prepareTable(bookTable);
@@ -58,6 +57,7 @@ public class LaporanFrame extends JFrame {
         tabs.addTab("Keterlambatan & Denda", fineTab());
         tabs.addTab("Data Buku", bookTab());
         add(tabs, BorderLayout.CENTER);
+        UiUtil.applyWindowStyle(this);
         loadLoans();
         loadFines();
         loadCategories();

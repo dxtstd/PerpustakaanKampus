@@ -25,7 +25,6 @@ public class LoginFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(430, 300);
         setLocationRelativeTo(null);
-        UiUtil.applyWindowStyle(this);
 
         JLabel heading = UiUtil.heading("Perpustakaan Sekolah");
         JPanel form = new JPanel(new GridLayout(2, 2, 8, 8));
@@ -51,6 +50,9 @@ public class LoginFrame extends JFrame {
         add(header, BorderLayout.NORTH);
         add(form, BorderLayout.CENTER);
         add(bottom, BorderLayout.SOUTH);
+        UiUtil.applyWindowStyle(this);
+        heading.setForeground(UiUtil.PRIMARY);
+        form.setBackground(UiUtil.SURFACE);
     }
 
     private void login() {

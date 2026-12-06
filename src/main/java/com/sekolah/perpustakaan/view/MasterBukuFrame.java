@@ -40,7 +40,6 @@ public class MasterBukuFrame extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(1050, 620);
         setLocationRelativeTo(null);
-        UiUtil.applyWindowStyle(this);
         UiUtil.prepareTable(table);
 
         JPanel fields = new JPanel(new GridLayout(3, 6, 6, 6));
@@ -92,6 +91,7 @@ public class MasterBukuFrame extends JFrame {
 
         add(top, BorderLayout.NORTH);
         add(new JScrollPane(table), BorderLayout.CENTER);
+        UiUtil.applyWindowStyle(this);
         loadCategories();
         loadBooks();
     }

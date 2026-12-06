@@ -18,7 +18,6 @@ public class CetakPreviewDialog extends JDialog {
         setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         setSize(650, 540);
         setLocationRelativeTo(owner);
-        UiUtil.applyWindowStyle(this);
         editor.setContentType("text/html");
         editor.setEditable(false);
         editor.setText(html);
@@ -37,6 +36,7 @@ public class CetakPreviewDialog extends JDialog {
         preview.setBorder(UiUtil.sectionBorder("Pratinjau Dokumen"));
         add(preview, BorderLayout.CENTER);
         add(buttons, BorderLayout.SOUTH);
+        UiUtil.applyWindowStyle(this);
     }
 
     private void printDocument() {

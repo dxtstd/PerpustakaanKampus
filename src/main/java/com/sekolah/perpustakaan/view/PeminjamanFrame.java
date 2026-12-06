@@ -47,7 +47,6 @@ public class PeminjamanFrame extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(850, 530);
         setLocationRelativeTo(null);
-        UiUtil.applyWindowStyle(this);
         UiUtil.prepareTable(table);
 
         JPanel selection = new JPanel(new GridLayout(2, 1, 0, 2));
@@ -82,6 +81,7 @@ public class PeminjamanFrame extends JFrame {
         cartScroll.setBorder(UiUtil.sectionBorder("Daftar Buku yang Dipinjam"));
         add(cartScroll, BorderLayout.CENTER);
         add(actions, BorderLayout.SOUTH);
+        UiUtil.applyWindowStyle(this);
         loadOptions();
         updateDueDate();
         memberCombo.addActionListener(event -> updateDueDate());

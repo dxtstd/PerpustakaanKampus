@@ -28,7 +28,6 @@ public class PengembalianFrame extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(1050, 520);
         setLocationRelativeTo(null);
-        UiUtil.applyWindowStyle(this);
         UiUtil.prepareTable(table);
 
         JButton search = new JButton("Cari");
@@ -53,6 +52,7 @@ public class PengembalianFrame extends JFrame {
         JScrollPane results = new JScrollPane(table);
         results.setBorder(UiUtil.sectionBorder("Buku yang Belum Dikembalikan"));
         add(results, BorderLayout.CENTER);
+        UiUtil.applyWindowStyle(this);
         load();
     }
 

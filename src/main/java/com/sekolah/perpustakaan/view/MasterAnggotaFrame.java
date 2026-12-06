@@ -37,7 +37,6 @@ public class MasterAnggotaFrame extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(1100, 620);
         setLocationRelativeTo(null);
-        UiUtil.applyWindowStyle(this);
         UiUtil.prepareTable(table);
 
         JPanel fields = new JPanel(new GridLayout(2, 6, 6, 6));
@@ -82,6 +81,7 @@ public class MasterAnggotaFrame extends JFrame {
 
         add(top, BorderLayout.NORTH);
         add(new JScrollPane(table), BorderLayout.CENTER);
+        UiUtil.applyWindowStyle(this);
         load();
     }
 

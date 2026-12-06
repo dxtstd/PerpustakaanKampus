@@ -2,19 +2,38 @@ package com.sekolah.perpustakaan.view;
 
 import java.awt.Component;
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Container;
 import java.awt.Font;
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.RootPaneContainer;
+import javax.swing.JScrollPane;
+import javax.swing.JTabbedPane;
 import javax.swing.JTable;
+import javax.swing.text.JTextComponent;
 import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 
 final class UiUtil {
     static final String STUDENT = "25210093 - Ceria Debora Suoth";
+    static final Color PAGE = new Color(243, 247, 248);
+    static final Color SURFACE = Color.WHITE;
+    static final Color PRIMARY = new Color(35, 91, 99);
+    static final Color PRIMARY_DARK = new Color(28, 73, 80);
+    static final Color TEXT = new Color(37, 51, 61);
+    static final Color MUTED = new Color(98, 115, 124);
+    static final Color BORDER = new Color(216, 226, 229);
+    private static final Color SELECTED = new Color(222, 239, 238);
+    private static final Color DANGER = new Color(166, 68, 68);
+    private static final Color SECONDARY = new Color(232, 239, 241);
 
     private UiUtil() {
     }
@@ -26,15 +45,90 @@ final class UiUtil {
     static void applyWindowStyle(RootPaneContainer window) {
         JComponent content = (JComponent) window.getContentPane();
         content.setBorder(new EmptyBorder(16, 18, 16, 18));
+        content.setBackground(PAGE);
         if (content.getLayout() instanceof BorderLayout layout) {
             layout.setHgap(12);
             layout.setVgap(12);
         }
+        styleComponents(content);
+    }
+
+    private static void styleComponents(Component component) {
+        if (component instanceof JPanel panel) {
+            panel.setBackground(PAGE);
+        }
+        if (component instanceof JLabel label) {
+            label.setForeground(TEXT);
+        }
+        if (component instanceof JButton button) {
+            styleButton(button);
+        }
+        if (component instanceof JTextComponent text) {
+            text.setBackground(SURFACE);
+            text.setForeground(TEXT);
+            text.setCaretColor(PRIMARY);
+            text.setBorder(BorderFactory.createCompoundBorder(
+                    new LineBorder(BORDER), new EmptyBorder(5, 8, 5, 8)));
+        }
+        if (component instanceof JComboBox<?> combo) {
+            combo.setBackground(SURFACE);
+            combo.setForeground(TEXT);
+        }
+        if (component instanceof JTable table) {
+            styleTable(table);
+        }
+        if (component instanceof JScrollPane scrollPane) {
+            scrollPane.getViewport().setBackground(SURFACE);
+        }
+        if (component instanceof JTabbedPane tabs) {
+            tabs.setBackground(PAGE);
+            tabs.setForeground(TEXT);
+        }
+        if (component instanceof JComponent swingComponent
+                && swingComponent.getBorder() instanceof TitledBorder border) {
+            border.setTitleColor(PRIMARY);
+        }
+        if (component instanceof Container container) {
+            for (Component child : container.getComponents()) {
+                styleComponents(child);
+            }
+        }
+    }
+
+    private static void styleButton(JButton button) {
+        String text = button.getText() == null ? "" : button.getText();
+        boolean danger = text.equalsIgnoreCase("Hapus");
+        boolean secondary = text.equalsIgnoreCase("Baru")
+                || text.equalsIgnoreCase("Tutup")
+                || text.equalsIgnoreCase("Muat Ulang")
+                || text.equalsIgnoreCase("Tampilkan Semua")
+                || text.equalsIgnoreCase("Logout")
+                || text.equalsIgnoreCase("Hapus dari Keranjang");
+        button.setBackground(danger ? DANGER : secondary ? SECONDARY : PRIMARY);
+        button.setForeground(secondary ? TEXT : Color.WHITE);
+        button.setOpaque(true);
+        button.setContentAreaFilled(true);
+        button.setFocusPainted(false);
+        button.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(danger ? DANGER : secondary ? BORDER : PRIMARY_DARK),
+                new EmptyBorder(7, 12, 7, 12)));
+        button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+    }
+
+    private static void styleTable(JTable table) {
+        table.setBackground(SURFACE);
+        table.setForeground(TEXT);
+        table.setSelectionBackground(SELECTED);
+        table.setSelectionForeground(TEXT);
+        table.setGridColor(BORDER);
+        table.getTableHeader().setBackground(PRIMARY);
+        table.getTableHeader().setForeground(Color.WHITE);
     }
 
     static TitledBorder sectionBorder(String title) {
         TitledBorder border = BorderFactory.createTitledBorder(title);
         border.setTitleFont(border.getTitleFont().deriveFont(Font.BOLD));
+        border.setTitleColor(PRIMARY);
         return border;
     }
 
@@ -61,6 +155,7 @@ final class UiUtil {
         table.setShowVerticalLines(false);
         table.getTableHeader().setFont(table.getTableHeader().getFont().deriveFont(Font.BOLD));
         table.getTableHeader().setReorderingAllowed(false);
+        styleTable(table);
     }
 
     static void error(Component owner, String message) {

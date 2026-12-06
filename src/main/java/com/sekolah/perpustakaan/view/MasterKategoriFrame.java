@@ -26,7 +26,6 @@ public class MasterKategoriFrame extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(540, 420);
         setLocationRelativeTo(null);
-        UiUtil.applyWindowStyle(this);
         UiUtil.prepareTable(table);
 
         JPanel form = new JPanel(new FlowLayout(FlowLayout.LEFT));
@@ -49,6 +48,7 @@ public class MasterKategoriFrame extends JFrame {
 
         add(form, BorderLayout.NORTH);
         add(new JScrollPane(table), BorderLayout.CENTER);
+        UiUtil.applyWindowStyle(this);
         load();
     }
 

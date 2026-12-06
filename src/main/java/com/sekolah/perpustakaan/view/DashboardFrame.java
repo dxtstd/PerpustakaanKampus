@@ -30,10 +30,10 @@ public class DashboardFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(850, 500);
         setLocationRelativeTo(null);
-        UiUtil.applyWindowStyle(this);
 
         JPanel header = new JPanel(new GridLayout(2, 1, 0, 5));
-        header.add(UiUtil.heading("Perpustakaan Sekolah"));
+        JLabel title = UiUtil.heading("Perpustakaan Sekolah");
+        header.add(title);
         JLabel welcome = new JLabel(UiUtil.STUDENT + "  |  Petugas: "
                 + Session.getPetugas().nama());
         welcome.setFont(welcome.getFont().deriveFont(14f));
@@ -64,6 +64,21 @@ public class DashboardFrame extends JFrame {
 
         add(header, BorderLayout.NORTH);
         add(content, BorderLayout.CENTER);
+        UiUtil.applyWindowStyle(this);
+        header.setBackground(UiUtil.PRIMARY);
+        header.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(UiUtil.PRIMARY_DARK),
+                javax.swing.BorderFactory.createEmptyBorder(12, 16, 12, 16)));
+        title.setForeground(java.awt.Color.WHITE);
+        welcome.setForeground(new java.awt.Color(226, 239, 239));
+        for (int i = 0; i < cards.getComponentCount(); i++) {
+            JPanel card = (JPanel) cards.getComponent(i);
+            card.setBackground(UiUtil.SURFACE);
+            card.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                    javax.swing.BorderFactory.createLineBorder(UiUtil.BORDER),
+                    javax.swing.BorderFactory.createEmptyBorder(12, 8, 12, 8)));
+            ((JLabel) card.getComponent(0)).setForeground(UiUtil.MUTED);
+        }
         refreshSummary();
     }
 
@@ -73,6 +88,7 @@ public class DashboardFrame extends JFrame {
         label.setFont(label.getFont().deriveFont(13f));
         panel.add(label, BorderLayout.NORTH);
         value.setFont(value.getFont().deriveFont(Font.BOLD, 27f));
+        value.setForeground(UiUtil.PRIMARY);
         panel.add(value, BorderLayout.CENTER);
         panel.setBorder(javax.swing.BorderFactory.createCompoundBorder(
                 javax.swing.BorderFactory.createEtchedBorder(),
