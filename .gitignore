@@ -1,0 +1,25 @@
+# Maven
+target/
+
+# Compiled Java files
+*.class
+
+# Logs and JVM crash reports
+*.log
+hs_err_pid*
+
+# IDE metadata
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+nbproject/private/
+
+# Local environment files
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
