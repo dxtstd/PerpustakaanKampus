@@ -1,6 +1,6 @@
-package com.sekolah.perpustakaan.util;
+package com.kampus.perpustakaan.util;
 
-import com.sekolah.perpustakaan.model.Petugas;
+import com.kampus.perpustakaan.model.Petugas;
 
 public final class Session {
     private static Petugas petugas;

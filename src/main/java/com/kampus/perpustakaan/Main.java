@@ -1,6 +1,6 @@
-package com.sekolah.perpustakaan;
+package com.kampus.perpustakaan;
 
-import com.sekolah.perpustakaan.view.LoginFrame;
+import com.kampus.perpustakaan.view.LoginFrame;
 import java.awt.Insets;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;

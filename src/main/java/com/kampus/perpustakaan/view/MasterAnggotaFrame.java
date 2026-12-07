@@ -1,7 +1,7 @@
-package com.sekolah.perpustakaan.view;
+package com.kampus.perpustakaan.view;
 
-import com.sekolah.perpustakaan.dao.AnggotaDAO;
-import com.sekolah.perpustakaan.model.Anggota;
+import com.kampus.perpustakaan.dao.AnggotaDAO;
+import com.kampus.perpustakaan.model.Anggota;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;

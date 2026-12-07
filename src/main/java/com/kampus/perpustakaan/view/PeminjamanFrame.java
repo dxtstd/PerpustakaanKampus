@@ -1,12 +1,12 @@
-package com.sekolah.perpustakaan.view;
+package com.kampus.perpustakaan.view;
 
-import com.sekolah.perpustakaan.dao.AnggotaDAO;
-import com.sekolah.perpustakaan.dao.BukuDAO;
-import com.sekolah.perpustakaan.dao.PeminjamanDAO;
-import com.sekolah.perpustakaan.model.Anggota;
-import com.sekolah.perpustakaan.model.Buku;
-import com.sekolah.perpustakaan.model.Petugas;
-import com.sekolah.perpustakaan.util.Session;
+import com.kampus.perpustakaan.dao.AnggotaDAO;
+import com.kampus.perpustakaan.dao.BukuDAO;
+import com.kampus.perpustakaan.dao.PeminjamanDAO;
+import com.kampus.perpustakaan.model.Anggota;
+import com.kampus.perpustakaan.model.Buku;
+import com.kampus.perpustakaan.model.Petugas;
+import com.kampus.perpustakaan.util.Session;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;

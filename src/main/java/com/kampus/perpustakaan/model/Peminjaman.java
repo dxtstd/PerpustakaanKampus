@@ -1,4 +1,4 @@
-package com.sekolah.perpustakaan.model;
+package com.kampus.perpustakaan.model;
 
 import java.time.LocalDate;
 

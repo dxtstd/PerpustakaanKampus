@@ -1,9 +1,9 @@
-package com.sekolah.perpustakaan.view;
+package com.kampus.perpustakaan.view;
 
-import com.sekolah.perpustakaan.dao.BukuDAO;
-import com.sekolah.perpustakaan.dao.KategoriDAO;
-import com.sekolah.perpustakaan.model.Buku;
-import com.sekolah.perpustakaan.model.Kategori;
+import com.kampus.perpustakaan.dao.BukuDAO;
+import com.kampus.perpustakaan.dao.KategoriDAO;
+import com.kampus.perpustakaan.model.Buku;
+import com.kampus.perpustakaan.model.Kategori;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;

@@ -1,8 +1,8 @@
-package com.sekolah.perpustakaan.view;
+package com.kampus.perpustakaan.view;
 
-import com.sekolah.perpustakaan.dao.PeminjamanDAO;
-import com.sekolah.perpustakaan.dao.PeminjamanDAO.LoanItem;
-import com.sekolah.perpustakaan.dao.PeminjamanDAO.ReturnResult;
+import com.kampus.perpustakaan.dao.PeminjamanDAO;
+import com.kampus.perpustakaan.dao.PeminjamanDAO.LoanItem;
+import com.kampus.perpustakaan.dao.PeminjamanDAO.ReturnResult;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.sql.SQLException;

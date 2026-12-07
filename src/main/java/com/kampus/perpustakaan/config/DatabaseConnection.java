@@ -1,4 +1,4 @@
-package com.sekolah.perpustakaan.config;
+package com.kampus.perpustakaan.config;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

@@ -1,8 +1,8 @@
-package com.sekolah.perpustakaan.dao;
+package com.kampus.perpustakaan.dao;
 
-import com.sekolah.perpustakaan.config.DatabaseConnection;
-import com.sekolah.perpustakaan.model.Petugas;
-import com.sekolah.perpustakaan.util.PasswordUtil;
+import com.kampus.perpustakaan.config.DatabaseConnection;
+import com.kampus.perpustakaan.model.Petugas;
+import com.kampus.perpustakaan.util.PasswordUtil;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

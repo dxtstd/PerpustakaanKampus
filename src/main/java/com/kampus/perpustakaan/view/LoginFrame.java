@@ -1,8 +1,8 @@
-package com.sekolah.perpustakaan.view;
+package com.kampus.perpustakaan.view;
 
-import com.sekolah.perpustakaan.dao.PetugasDAO;
-import com.sekolah.perpustakaan.model.Petugas;
-import com.sekolah.perpustakaan.util.Session;
+import com.kampus.perpustakaan.dao.PetugasDAO;
+import com.kampus.perpustakaan.model.Petugas;
+import com.kampus.perpustakaan.util.Session;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.sql.SQLException;

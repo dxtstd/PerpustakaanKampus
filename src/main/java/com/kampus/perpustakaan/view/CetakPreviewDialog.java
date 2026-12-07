@@ -1,4 +1,4 @@
-package com.sekolah.perpustakaan.view;
+package com.kampus.perpustakaan.view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;

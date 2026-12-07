@@ -1,7 +1,7 @@
-package com.sekolah.perpustakaan.dao;
+package com.kampus.perpustakaan.dao;
 
-import com.sekolah.perpustakaan.config.DatabaseConnection;
-import com.sekolah.perpustakaan.model.Anggota;
+import com.kampus.perpustakaan.config.DatabaseConnection;
+import com.kampus.perpustakaan.model.Anggota;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

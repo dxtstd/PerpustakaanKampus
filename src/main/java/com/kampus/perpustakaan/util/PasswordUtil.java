@@ -1,4 +1,4 @@
-package com.sekolah.perpustakaan.util;
+package com.kampus.perpustakaan.util;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
