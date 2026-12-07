@@ -31,9 +31,11 @@ final class UiUtil {
     static final Color TEXT = new Color(37, 51, 61);
     static final Color MUTED = new Color(98, 115, 124);
     static final Color BORDER = new Color(216, 226, 229);
+    private static final Color TABLE_HEADER = new Color(226, 237, 238);
     private static final Color SELECTED = new Color(222, 239, 238);
-    private static final Color DANGER = new Color(166, 68, 68);
+    private static final Color DANGER = new Color(248, 231, 231);
     private static final Color SECONDARY = new Color(232, 239, 241);
+    private static final Color PRIMARY_BUTTON = new Color(222, 239, 238);
 
     private UiUtil() {
     }
@@ -104,13 +106,15 @@ final class UiUtil {
                 || text.equalsIgnoreCase("Tampilkan Semua")
                 || text.equalsIgnoreCase("Logout")
                 || text.equalsIgnoreCase("Hapus dari Keranjang");
-        button.setBackground(danger ? DANGER : secondary ? SECONDARY : PRIMARY);
-        button.setForeground(secondary ? TEXT : Color.WHITE);
+        Color background = danger ? DANGER : secondary ? SECONDARY : PRIMARY_BUTTON;
+        button.setBackground(background);
+        button.setForeground(danger ? new Color(135, 49, 49) : TEXT);
         button.setOpaque(true);
         button.setContentAreaFilled(true);
         button.setFocusPainted(false);
         button.setBorder(BorderFactory.createCompoundBorder(
-                new LineBorder(danger ? DANGER : secondary ? BORDER : PRIMARY_DARK),
+                new LineBorder(danger ? new Color(232, 199, 199)
+                        : secondary ? BORDER : PRIMARY),
                 new EmptyBorder(7, 12, 7, 12)));
         button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
     }
@@ -121,8 +125,9 @@ final class UiUtil {
         table.setSelectionBackground(SELECTED);
         table.setSelectionForeground(TEXT);
         table.setGridColor(BORDER);
-        table.getTableHeader().setBackground(PRIMARY);
-        table.getTableHeader().setForeground(Color.WHITE);
+        table.getTableHeader().setBackground(TABLE_HEADER);
+        table.getTableHeader().setForeground(TEXT);
+        table.getTableHeader().setOpaque(true);
     }
 
     static TitledBorder sectionBorder(String title) {
